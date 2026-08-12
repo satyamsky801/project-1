@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1708969fbcad45405807",
+  "displayName": "comparision sales/profit/quantity",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "1624813f09c6934dbb6a",
+    "type": "Default",
+    "parameters": []
+  }
+}

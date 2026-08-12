@@ -1,0 +1,243 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "a725bc8c641b32c440d4",
+  "position": {
+    "x": -0.15285407212797963,
+    "y": 136.9572486267017,
+    "z": 0,
+    "height": 583.29113924050637,
+    "width": 1280.305708144256,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fact table"
+                        }
+                      },
+                      "Property": "Order ID"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "CountNonNull(fact table.Order ID)",
+              "nativeQueryRef": "Count of Order ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "CustomerID"
+                }
+              },
+              "queryRef": "fact table.CustomerID",
+              "nativeQueryRef": "CustomerID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Date (dd/mm/yyyy)"
+                }
+              },
+              "queryRef": "fact table.Date (dd/mm/yyyy)",
+              "nativeQueryRef": "Date (dd/mm/yyyy)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "discount percentage"
+                }
+              },
+              "queryRef": "Sum(fact table.discount percentage)",
+              "nativeQueryRef": "discount percentage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "discount value"
+                }
+              },
+              "queryRef": "Sum(fact table.discount value)",
+              "nativeQueryRef": "discount value",
+              "displayName": "total discount value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Net sales"
+                }
+              },
+              "queryRef": "Sum(fact table.Net sales)",
+              "nativeQueryRef": "Net sales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Price per unit"
+                }
+              },
+              "queryRef": "Sum(fact table.Price per unit)",
+              "nativeQueryRef": "Price per unit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Product ID"
+                }
+              },
+              "queryRef": "fact table.Product ID",
+              "nativeQueryRef": "Product ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Profit"
+                }
+              },
+              "queryRef": "Sum(fact table.Profit)",
+              "nativeQueryRef": "Profit"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "PromotionID"
+                }
+              },
+              "queryRef": "fact table.PromotionID",
+              "nativeQueryRef": "PromotionID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Total sales"
+                }
+              },
+              "queryRef": "fact table.Total sales",
+              "nativeQueryRef": "Total sales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact table"
+                    }
+                  },
+                  "Property": "Units Sold"
+                }
+              },
+              "queryRef": "Sum(fact table.Units Sold)",
+              "nativeQueryRef": "Units Sold"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact table"
+                  }
+                },
+                "Property": "discount value"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FlashyRows'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

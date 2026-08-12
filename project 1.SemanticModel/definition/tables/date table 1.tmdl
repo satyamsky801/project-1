@@ -1,0 +1,31 @@
+table 'date table 1'
+	lineageTag: 53673fc9-74e9-4adb-b0e9-53c035018785
+
+	measure 'sum of net sales' = CALCULATE(sum('fact table'[Net sales]),all('date table 1'),USERELATIONSHIP('Date Table 2'[Date],'fact table'[Date (dd/mm/yyyy)]))
+		formatString: 0
+		lineageTag: a85b0ec5-a3f1-46f6-be15-1de8e806bdc2
+
+	column Date
+		formatString: Long Date
+		lineageTag: c593248e-6293-4b86-a42e-42dc35e53ae2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 9ffc064d-dee9-4ef0-b89a-c765456121a4
+			defaultHierarchy: LocalDateTable_4e4baef7-bd6b-4307-8eb0-fffd51484782.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'date table 1' = calculated
+		mode: import
+		source = ```
+				CALENDARAUTO() 
+				```
+
+	annotation PBI_Id = 88f278613c2740428aa01dfdb109749f
+

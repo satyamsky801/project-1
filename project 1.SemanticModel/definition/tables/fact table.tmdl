@@ -1,0 +1,168 @@
+table 'fact table'
+	lineageTag: ae89ba91-3519-4c82-a74c-5635a3283698
+
+	measure 'Sum dim' = sum('fact table'[Net sales])
+		formatString: 0
+		lineageTag: 542d5702-d37f-4fdd-bce3-14600989afa6
+
+	column 'Date (dd/mm/yyyy)'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f2a8414-ba88-40d4-85d0-3b77f33d2789
+		summarizeBy: none
+		sourceColumn: Date (dd/mm/yyyy)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: int64
+		formatString: 0
+		lineageTag: 1de4a538-591e-45ae-86dc-76af23062f0b
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PromotionID
+		dataType: string
+		lineageTag: 84c239dd-2016-4ef8-b992-bbbddd652c15
+		summarizeBy: none
+		sourceColumn: PromotionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 19d3d4e7-7693-4c61-bc5b-2dab8bfe634f
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 46285a79-de86-4762-b46e-ba81a2cdc2be
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price per unit'
+		dataType: int64
+		formatString: 0
+		lineageTag: 086b8c42-638f-44df-b0ba-a25a4bdb7d4c
+		summarizeBy: sum
+		sourceColumn: Price per unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total sales'
+		dataType: string
+		lineageTag: 4dcc8f3a-4a5d-41d9-abaa-cb7a2c573630
+		summarizeBy: none
+		sourceColumn: Total sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'discount percentage'
+		dataType: double
+		lineageTag: 826f75ad-1bf0-4919-a3a2-b8c03b06fd0d
+		summarizeBy: sum
+		sourceColumn: discount percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'discount value'
+		dataType: double
+		lineageTag: 9fdd8c81-be13-46e3-9003-ba631dcb3aac
+		summarizeBy: sum
+		sourceColumn: discount value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Net sales'
+		dataType: int64
+		formatString: 0
+		lineageTag: bfc1d65e-c652-48fd-a9f1-8f53d69e9633
+		summarizeBy: sum
+		sourceColumn: Net sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: int64
+		formatString: 0
+		lineageTag: 00c51704-a0d8-41a0-aef7-5aabdfc27cb3
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1945244b-cc26-4198-949d-4c3f0668e1c0
+		summarizeBy: count
+		sourceColumn: Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'fact table' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\satya\Downloads\Store+Data.xlsx"), null, true),
+				    Sheet3_Sheet = Source{[Item="Sheet3",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet3_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date (dd/mm/yyyy)", type date}, {"CustomerID", Int64.Type}, {"PromotionID", type text}, {"Product ID", type text}, {"Units Sold", Int64.Type}, {"Price Per Unit", type any}, {"Total Sales", type any}, {"Discount Percentage", type any}, {"Discount Value", type any}, {"Net Sales", type any}}),
+				    #"Merged Queries" = Table.NestedJoin(#"Changed Type", {"Product ID"}, #"Dim Product", {"ProductID"}, "Dim Product", JoinKind.LeftOuter),
+				    #"Expanded Dim Product" = Table.ExpandTableColumn(#"Merged Queries", "Dim Product", {"Price per unit"}, {"Dim Product.Price per unit"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Expanded Dim Product",{"Price Per Unit"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns",{{"Dim Product.Price per unit", "Price per unit"}}),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Renamed Columns",{"Date (dd/mm/yyyy)", "CustomerID", "PromotionID", "Product ID", "Units Sold", "Price per unit", "Total Sales", "Discount Percentage", "Discount Value", "Net Sales"}),
+				    #"Added Custom" = Table.AddColumn(#"Reordered Columns", "total sold", each [Price per unit]*[Units Sold]),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom",{"Total Sales"}),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Removed Columns1",{{"total sold", "Total sales"}}),
+				    #"Reordered Columns1" = Table.ReorderColumns(#"Renamed Columns1",{"Date (dd/mm/yyyy)", "CustomerID", "PromotionID", "Product ID", "Units Sold", "Price per unit", "Total sales", "Discount Percentage", "Discount Value", "Net Sales"}),
+				    #"Merged Queries1" = Table.NestedJoin(#"Reordered Columns1", {"PromotionID"}, #"Dim Promotion", {"PromotionID"}, "Dim Promotion", JoinKind.LeftOuter),
+				    #"Expanded Dim Promotion" = Table.ExpandTableColumn(#"Merged Queries1", "Dim Promotion", {"PERCENRAGE"}, {"Dim Promotion.PERCENRAGE"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Expanded Dim Promotion",{{"Dim Promotion.PERCENRAGE", Percentage.Type}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type1",null,0,Replacer.ReplaceValue,{"Dim Promotion.PERCENRAGE"}),
+				    #"Renamed Columns2" = Table.RenameColumns(#"Replaced Value",{{"Dim Promotion.PERCENRAGE", "dicount percentage"}}),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Renamed Columns2",{"Discount Percentage"}),
+				    #"Renamed Columns3" = Table.RenameColumns(#"Removed Columns2",{{"dicount percentage", "discount percentage"}}),
+				    #"Reordered Columns2" = Table.ReorderColumns(#"Renamed Columns3",{"Date (dd/mm/yyyy)", "CustomerID", "PromotionID", "Product ID", "Units Sold", "Price per unit", "Total sales", "discount percentage", "Discount Value", "Net Sales"}),
+				    #"Added Custom1" = Table.AddColumn(#"Reordered Columns2", "Discount ", each ([Total sales]*[discount percentage])),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Added Custom1",{{"Discount ", type number}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type2", "Custom", each ([discount percentage]*[Total sales])/100),
+				    #"Removed Columns3" = Table.RemoveColumns(#"Added Custom2",{"Discount "}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Removed Columns3",{{"Custom", type number}}),
+				    #"Removed Columns4" = Table.RemoveColumns(#"Changed Type3",{"Discount Value"}),
+				    #"Renamed Columns4" = Table.RenameColumns(#"Removed Columns4",{{"Custom", "discount value"}}),
+				    #"Added Custom3" = Table.AddColumn(#"Renamed Columns4", "net sales.1", each [Total sales]-[discount value]),
+				    #"Removed Columns5" = Table.RemoveColumns(#"Added Custom3",{"Net Sales"}),
+				    #"Renamed Columns5" = Table.RenameColumns(#"Removed Columns5",{{"net sales.1", "Net sales"}}),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Renamed Columns5",{{"Net sales", Int64.Type}, {"CustomerID", Int64.Type}}),
+				    #"Added Custom4" = Table.AddColumn(#"Changed Type4", "Profit", each 0.1[Net sales]),
+				    #"Removed Columns6" = Table.RemoveColumns(#"Added Custom4",{"Profit"}),
+				    #"Added Custom5" = Table.AddColumn(#"Removed Columns6", "Profit", each 0.1*[Net sales]),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom5",{{"Profit", Int64.Type}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type5", each true),
+				    #"Added Index" = Table.AddIndexColumn(#"Filtered Rows", "Index", 1, 1, Int64.Type),
+				    #"Reordered Columns3" = Table.ReorderColumns(#"Added Index",{"Index", "Date (dd/mm/yyyy)", "CustomerID", "PromotionID", "Product ID", "Units Sold", "Price per unit", "Total sales", "discount percentage", "discount value", "Net sales", "Profit"}),
+				    #"Renamed Columns6" = Table.RenameColumns(#"Reordered Columns3",{{"Index", "Order ID"}}),
+				    #"Changed Type6" = Table.TransformColumnTypes(#"Renamed Columns6",{{"Order ID", Int64.Type}})
+				in
+				    #"Changed Type6"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

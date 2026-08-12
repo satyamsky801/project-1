@@ -1,0 +1,30 @@
+relationship 1517c4f4-2074-15b8-d8b1-57dae63da696
+	fromColumn: 'fact table'.CustomerID
+	toColumn: 'Dim Customers'.'Customer ID'
+
+relationship c1162828-59d4-5ae2-25aa-db964d59f4ad
+	fromColumn: 'fact table'.PromotionID
+	toColumn: 'Dim Promotion'.PromotionID
+
+relationship ed97bda7-6b21-a81a-5499-2bb92e2cbc9e
+	fromColumn: 'fact table'.'Product ID'
+	toColumn: 'Dim Product'.ProductID
+
+relationship 9ffc064d-dee9-4ef0-b89a-c765456121a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'date table 1'.Date
+	toColumn: LocalDateTable_4e4baef7-bd6b-4307-8eb0-fffd51484782.Date
+
+relationship 50ef9cec-5120-436e-bfbd-d274542f22f3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Date Table 2'.Date
+	toColumn: LocalDateTable_f03d99f3-d513-418c-b150-f9993277b4c5.Date
+
+relationship f5bb6efe-90cb-fbf7-a7a9-1133d97e41be
+	fromColumn: 'fact table'.'Date (dd/mm/yyyy)'
+	toColumn: 'date table 1'.Date
+
+relationship d684820a-da1d-6584-d0ce-786ce09f280f
+	fromColumn: 'fact table'.'Date (dd/mm/yyyy)'
+	toColumn: 'Date Table 2'.Date
+

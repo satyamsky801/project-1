@@ -1,0 +1,22 @@
+table 'measure table'
+	isHidden
+	lineageTag: 3922ee1a-df82-46fa-b31d-e9e8124c2bf0
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: db71b125-106f-4ca7-ace1-4d3584d9adb6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'measure table' = calculated
+		mode: import
+		source =
+				CALCULATE(sum('fact table'[Profit]),all('date table 1'),
+				 USERELATIONSHIP('Date Table 2'[Date],'fact table'[Date (dd/mm/yyyy)]))
+
+	annotation PBI_Id = b450b46e376e4148a573cfed1f8f175a
+

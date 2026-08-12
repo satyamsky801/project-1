@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "5729b0e11d07180c5c73",
+  "displayName": "top and bottom 5 product by sales quantity and profit",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

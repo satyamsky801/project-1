@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "26d0daa2e14aeb2bb240",
+  "displayName": "requirment edit 4",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "68b2b12ebb551d0d5097",
+      "target": "e7ec3f222a31e1283468",
+      "type": "NoFilter"
+    },
+    {
+      "source": "68b2b12ebb551d0d5097",
+      "target": "e321c13081c0906e0195",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6708a4103bc634d43325",
+      "target": "e7ec3f222a31e1283468",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6708a4103bc634d43325",
+      "target": "e321c13081c0906e0195",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6708a4103bc634d43325",
+      "target": "3ad22b7159469829711e",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6708a4103bc634d43325",
+      "target": "e019dde62b1ade3ba9b9",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6708a4103bc634d43325",
+      "target": "f257b1192517d89bab7b",
+      "type": "NoFilter"
+    },
+    {
+      "source": "68b2b12ebb551d0d5097",
+      "target": "6708a4103bc634d43325",
+      "type": "NoFilter"
+    }
+  ]
+}
